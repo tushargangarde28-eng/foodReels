@@ -1,0 +1,258 @@
+/* Page background like reels */
+.profile-page {
+  min-height: 100vh;
+  background: black;
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Top profile card */
+.profile-card {
+  padding: 20px;
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 20, 20, 0.9),
+    rgba(0, 0, 0, 0.95)
+  );
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  position: relative;
+}
+
+/* Avatar + Info */
+.profile-top {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+/* Circular logo */
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF3250, #FF6B35);
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+/* Business info */
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.info-box {
+  padding: 10px 16px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+  width: fit-content;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  font-weight: 500;
+}
+
+/* First info box - name */
+.profile-info .info-box:first-child {
+  background: rgba(255, 50, 80, 0.15);
+  border-color: rgba(255, 50, 80, 0.3);
+  font-weight: 600;
+}
+
+/* Stats row */
+.profile-stats {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat {
+  text-align: center;
+  padding: 8px 12px;
+  flex: 1;
+}
+
+.stat-number {
+  font-size: 22px;
+  font-weight: 700;
+  color: #FF6B35;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 13px;
+  opacity: 0.8;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* Video grid */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  padding: 4px;
+}
+
+/* Video box (thumbnail style) */
+.video-box {
+  aspect-ratio: 1 / 1;
+  background: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  opacity: 0.8;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.video-box:hover {
+  opacity: 1;
+  transform: scale(0.98);
+}
+
+.video-box:active {
+  transform: scale(0.95);
+}
+
+.video-player {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Play button overlay */
+.video-box::after {
+  content: '▶';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.6);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.video-box:hover::after {
+  opacity: 1;
+}
+
+/* Empty state for placeholder boxes */
+.video-box:empty::before {
+  content: '🎥';
+  font-size: 24px;
+  opacity: 0.3;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .profile-card {
+    padding: 16px;
+  }
+  
+  .profile-avatar {
+    width: 70px;
+    height: 70px;
+    font-size: 24px;
+  }
+  
+  .profile-top {
+    gap: 16px;
+  }
+  
+  .info-box {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  
+  .stat-number {
+    font-size: 20px;
+  }
+  
+  .stat-label {
+    font-size: 12px;
+  }
+  
+  .video-grid {
+    padding: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-avatar {
+    width: 60px;
+    height: 60px;
+    font-size: 20px;
+  }
+  
+  .profile-info {
+    gap: 8px;
+  }
+  
+  .profile-stats {
+    margin-top: 20px;
+    padding-top: 16px;
+  }
+  
+  .stat {
+    padding: 6px 8px;
+  }
+}
+
+/* Loading state */
+.profile-page.loading .profile-avatar,
+.profile-page.loading .info-box,
+.profile-page.loading .stat {
+  background: linear-gradient(90deg, #222 25%, #333 50%, #222 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+  color: transparent;
+}
+
+@keyframes loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Video loading shimmer */
+.video-box.loading {
+  background: linear-gradient(90deg, #111 25%, #222 50%, #111 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .video-box:hover {
+    transform: none;
+  }
+  
+  .video-box::after {
+    opacity: 0.5;
+  }
+}

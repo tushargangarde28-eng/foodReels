@@ -1,0 +1,610 @@
+/* .role-page {
+  min-height: 100vh;
+  background: black;
+  color: white;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.app-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.tagline {
+  font-size: 14px;
+  color: #aaa;
+  margin-bottom: 32px;
+}
+
+.role-cards {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.role-card {
+  background: #111;
+  border-radius: 16px;
+  padding: 24px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.role-card:hover {
+  background: #1a1a1a;
+  transform: scale(1.02);
+}
+
+.role-icon {
+  font-size: 36px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.role-card h3 {
+  margin-bottom: 6px;
+}
+
+.role-card p {
+  font-size: 13px;
+  color: #bbb;
+} */
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.role-page {
+  min-height: 100vh;
+  background: #000;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+/* Background Gradient */
+.gradient-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 50%, rgba(255, 87, 34, 0.15) 0%, transparent 50%),
+              radial-gradient(circle at 80% 20%, rgba(76, 175, 80, 0.15) 0%, transparent 50%),
+              radial-gradient(circle at 40% 80%, rgba(33, 150, 243, 0.15) 0%, transparent 50%);
+  z-index: 1;
+}
+
+/* Animated Floating Elements */
+.floating-element {
+  position: fixed;
+  font-size: 32px;
+  opacity: 0.1;
+  animation: float 20s infinite ease-in-out;
+  z-index: 1;
+}
+
+.floating-element.burger {
+  top: 10%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.floating-element.pizza {
+  top: 20%;
+  right: 15%;
+  animation-delay: -5s;
+}
+
+.floating-element.taco {
+  bottom: 30%;
+  left: 15%;
+  animation-delay: -10s;
+}
+
+.floating-element.sushi {
+  bottom: 20%;
+  right: 10%;
+  animation-delay: -15s;
+}
+
+.floating-element.coffee {
+  top: 40%;
+  left: 5%;
+  animation-delay: -7s;
+}
+
+.floating-element.donut {
+  bottom: 10%;
+  right: 20%;
+  animation-delay: -12s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-20px) rotate(120deg);
+  }
+  66% {
+    transform: translateY(20px) rotate(240deg);
+  }
+}
+
+/* Content Container */
+.role-content {
+  position: relative;
+  z-index: 2;
+  padding: 24px;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Brand Section */
+.brand-section {
+  text-align: center;
+  padding-top: 24px;
+}
+
+.logo-animation {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.logo-icon {
+  font-size: 56px;
+  display: block;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.logo-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(255, 87, 34, 0.2);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0.5;
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0;
+  }
+}
+
+.app-title {
+  font-size: 42px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  background: linear-gradient(45deg, #FF5722, #4CAF50);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.app-title .highlight {
+  color: #FF5722;
+}
+
+.tagline {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+/* Welcome Section */
+.welcome-section {
+  text-align: center;
+}
+
+.welcome-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: white;
+}
+
+.welcome-subtitle {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 400;
+}
+
+/* Role Cards Container */
+.role-cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Role Card */
+.role-card {
+  background: rgba(30, 30, 30, 0.8);
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.role-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+}
+
+.role-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.role-card:active {
+  transform: translateY(-4px);
+}
+
+/* Card Decoration */
+.card-decoration {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.card-gradient {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  right: -20px;
+  height: 100px;
+  border-radius: 20px;
+  opacity: 0.1;
+  filter: blur(20px);
+}
+
+.user-gradient {
+  background: linear-gradient(45deg, #2196F3, #03A9F4);
+}
+
+.partner-gradient {
+  background: linear-gradient(45deg, #4CAF50, #8BC34A);
+}
+
+.card-icon-container {
+  position: relative;
+  display: inline-block;
+}
+
+.card-icon {
+  font-size: 48px;
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.icon-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: inherit;
+  filter: blur(20px);
+  opacity: 0.3;
+}
+
+/* Card Content */
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: white;
+}
+
+.user-card .card-title {
+  color: #64B5F6;
+}
+
+.partner-card .card-title {
+  color: #81C784;
+}
+
+.card-description {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+/* Card Features */
+.card-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.feature-tag {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s;
+}
+
+.role-card:hover .feature-tag {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Card Stats */
+.card-stats {
+  display: flex;
+  gap: 20px;
+  margin-top: 8px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.stat-number {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.user-card .stat-number {
+  color: #2196F3;
+}
+
+.partner-card .stat-number {
+  color: #4CAF50;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Select Button */
+.select-btn {
+  margin-top: 16px;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.select-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.select-btn:hover::before {
+  left: 100%;
+}
+
+.user-btn {
+  background: linear-gradient(45deg, #2196F3, #03A9F4);
+  color: white;
+}
+
+.user-btn:hover {
+  background: linear-gradient(45deg, #1976D2, #0288D1);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(33, 150, 243, 0.3);
+}
+
+.partner-btn {
+  background: linear-gradient(45deg, #4CAF50, #8BC34A);
+  color: white;
+}
+
+.partner-btn:hover {
+  background: linear-gradient(45deg, #388E3C, #689F38);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+}
+
+.btn-arrow {
+  font-size: 18px;
+  transition: transform 0.3s;
+}
+
+.select-btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Bottom Info */
+.bottom-info {
+  text-align: center;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.help-text {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 16px;
+}
+
+.help-link {
+  color: #64B5F6;
+  cursor: pointer;
+  text-decoration: underline;
+  margin-left: 4px;
+}
+
+.help-link:hover {
+  color: #2196F3;
+}
+
+.app-badges {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badge::before {
+  content: '•';
+  color: #FF5722;
+  font-size: 16px;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .role-content {
+    padding: 16px;
+    gap: 24px;
+  }
+  
+  .app-title {
+    font-size: 36px;
+  }
+  
+  .logo-icon {
+    font-size: 48px;
+  }
+  
+  .role-card {
+    padding: 20px;
+  }
+  
+  .card-title {
+    font-size: 18px;
+  }
+  
+  .card-description {
+    font-size: 13px;
+  }
+  
+  .select-btn {
+    padding: 14px;
+    font-size: 15px;
+  }
+  
+  .floating-element {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 360px) {
+  .app-title {
+    font-size: 32px;
+  }
+  
+  .role-card {
+    padding: 16px;
+  }
+  
+  .card-features {
+    flex-direction: column;
+  }
+  
+  .card-stats {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+/* Loading State */
+.role-card:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Focus Styles for Accessibility */
+.role-card:focus-visible {
+  outline: 2px solid #2196F3;
+  outline-offset: 2px;
+}
+
+.select-btn:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
